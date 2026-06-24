@@ -1,12 +1,30 @@
 return {
   "nvim-treesitter/nvim-treesitter",
   build = ":TSUpdate",
+  lazy = false,
+
   config = function()
-    local config = require("nvim-treesitter.configs")
-    config.setup({
-      ensure_installed = {"lua", "javascript"},
-      highlight = { enable = true },
-      indent = { enable = true }
+    -- ensure parsers are installed
+    require("nvim-treesitter").install({
+      "lua",
+      "javascript",
+      "typescript",
+      "python",
+      "rust",
+      "toml",
+      "go",
+      "gomod",
+      "gowork",
+      "gosum"
     })
-  end
+
+    -- enable treesitter highlighting
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function(args)
+        pcall(vim.treesitter.start, args.buf)
+      end,
+    })
+  end,
 }
+
+

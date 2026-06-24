@@ -16,6 +16,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.keymap.set("n", "<Esc>", ":noh<CR>", { silent = true })
 vim.opt.number = true
+vim.opt.relativenumber = true
 vim.keymap.set("n", "<leader>rw", function() local w=vim.fn.expand("<cword>"); vim.ui.input({prompt="Rename "..w.." → "}, function(n) if n and #n>0 then vim.cmd("%s/\\<"..w.."\\>/"..n.."/gc") end end) end, { desc = "Rename word (file, confirm)" })
 vim.keymap.set("n", "<leader>rW", function() local w=vim.fn.expand("<cword>"); vim.ui.input({prompt="Rename "..w.." → "}, function(n) if n and #n>0 then vim.cmd("%s/\\<"..w.."\\>/"..n.."/g") end end) end, { desc = "Rename word (file, no confirm)" })
 vim.keymap.set("n", "<BS>", "<C-o>", { desc = "Go back" })
